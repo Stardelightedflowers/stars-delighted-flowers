@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Star’s Delighted Flowers</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #fff6fb;
+}
+
+header {
+    text-align: center;
+    padding: 25px;
+    background: linear-gradient(to right, #ff9acb, #ffd1e8);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #b3005e;
+}
+
+header p {
+    font-size: 14px;
+    color: #7a003c;
+}
+
+section {
+    background: white;
+    margin: 12px;
+    padding: 18px;
+    border-radius: 16px;
+}
+
+h2 {
+    color: #b3005e;
+    font-size: 20px;
+}
+
+label {
+    margin-top: 10px;
+    display: block;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 25px;
+    background: #ff69b4;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff85c2;
+}
+
+.total {
+    text-align: center;
+    font-size: 22px;
+    margin-top: 10px;
+    color: #b3005e;
+}
+
+.payment-btn {
+    text-decoration: none;
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 25px;
+    font-size: 16px;
+    color: white;
+}
+
+.cashapp {
+    background: #00d632;
+}
+
+.paypal {
+    background: #003087;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    color: #7a003c;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌸 Star’s Delighted Flowers 🌸</h1>
+<p>$5 Deposit Required to Secure Orders</p>
+</header>
+
+<section>
+<h2>Choose Your Flowers</h2>
+
+<label>Flower Type</label>
+<select id="flowerType">
+<option value="rose">Roses ($5 each)</option>
+<option value="lily">Lilies ($3 each)</option>
+<option value="other">Other Flowers ($5+ each)</option>
+</select>
+
+<label>Quantity</label>
+<input type="number" id="quantity" min="1" value="1">
+
+<h2>Extra Add-Ons</h2>
+<label><input type="checkbox" class="addon" value="5"> Lights ($5–$10)</label>
+<label><input type="checkbox" class="addon" value="3"> Ribbon ($2–$4)</label>
+<label><input type="checkbox" class="addon" value="5"> Bouquet Wrap ($5)</label>
+<label><input type="checkbox" class="addon" value="10"> Stuffed Animal</label>
+<label><input type="checkbox" class="addon" value="10"> Candy</label>
+<label><input type="checkbox" class="addon" value="5"> Jewelry Add-On</label>
+
+<div class="total">
+Total: $<span id="total">5</span>
+</div>
+
+<button onclick="calculateTotal()">Update Total</button>
+</section>
+
+<section>
+<h2>Bouquet Request Info</h2>
+
+<label>Description</label>
+<textarea></textarea>
+
+<label>Photo Reference (link)</label>
+<input type="text">
+
+<label>Date Needed By</label>
+<input type="date">
+
+<label>Colors</label>
+<input type="text">
+
+<label>Other Notes</label>
+<textarea></textarea>
+
+<label>Name</label>
+<input type="text">
+
+<label>Phone Number</label>
+<input type="tel">
+</section>
+
+<section>
+<h2>💳 Checkout</h2>
+<p><strong>Minimum $5 deposit required</strong></p>
+
+<a class="payment-btn cashapp" 
+   href="https://cash.app/$YOURCASHAPP" 
+   target="_blank">
+Pay Deposit with Cash App
+</a>
+
+<a class="payment-btn paypal" 
+   href="https://www.paypal.me/YOURPAYPAL" 
+   target="_blank">
+Pay Deposit with PayPal
+</a>
+
+<p style="font-size:12px;text-align:center;margin-top:10px;">
+Please include your name & “Flower Order” in the payment note 💕
+</p>
+</section>
+
+<footer>
+<p>Thank you for supporting my small business 🌷</p>
+<p>
+TikTok: @Stardelightedflowers<br>
+Instagram: @Stardelightedflowers<br>
+Snapchat: @Imwunnastar
+</p>
+</footer>
+
+<script>
+function calculateTotal() {
+    let type = document.getElementById("flowerType").value;
+    let qty = parseInt(document.getElementById("quantity").value);
+    let total = 0;
+
+    if (type === "rose") total = qty * 5;
+    else if (type === "lily") total = qty * 3;
+    else total = qty * 5;
+
+    document.querySelectorAll(".addon").forEach(a => {
+        if (a.checked) total += parseInt(a.value);
+    });
+
+    document.getElementById("total").innerText = total;
+}
+</script>
+
+</body>
+</html>
